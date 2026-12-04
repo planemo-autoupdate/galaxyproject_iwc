@@ -823,8 +823,17 @@
     "testFile": "split-collection-split-collection-using-comma-separated-list-tests.yml",
     "repoPath": "./workflows/data-organization/split-collection",
     "dockstore_id": 39610,
-    "categories": [],
-    "collections": [],
+    "categories": [
+        "Data filtering",
+        "Comparative genomics",
+        "Differential expression",
+        "Experimental design and studies",
+        "Functional genomics",
+        "Transcriptomics"
+    ],
+    "collections": [
+        "Data Organization"
+    ],
     "doi": null,
     "tests": [
         {

@@ -284,8 +284,18 @@
     "testFile": "split-collection-split-collection-by-pattern-in-identifiers-tests.yml",
     "repoPath": "./workflows/data-organization/split-collection",
     "dockstore_id": 39608,
-    "categories": [],
-    "collections": [],
+    "categories": [
+        "Data filtering",
+        "ChIP-seq",
+        "Experimental design and studies",
+        "Metagenomics",
+        "RNA-Seq",
+        "CSV",
+        "Regular expression"
+    ],
+    "collections": [
+        "Data Organization"
+    ],
     "doi": null,
     "tests": [
         {

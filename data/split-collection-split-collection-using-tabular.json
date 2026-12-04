@@ -521,8 +521,16 @@
     "testFile": "split-collection-split-collection-using-tabular-tests.yml",
     "repoPath": "./workflows/data-organization/split-collection",
     "dockstore_id": 39609,
-    "categories": [],
-    "collections": [],
+    "categories": [
+        "Data filtering",
+        "Functional genomics",
+        "RNA-Seq",
+        "Systems biology",
+        "BAM"
+    ],
+    "collections": [
+        "Data Organization"
+    ],
     "doi": null,
     "tests": [
         {
