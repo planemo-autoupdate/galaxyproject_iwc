@@ -52,7 +52,7 @@
     busco sum predicted proteins:
       asserts:
         - has_n_lines:
-            n: 19
+            n: 17
     busco gff predicted proteins:
       asserts:
         - has_text:

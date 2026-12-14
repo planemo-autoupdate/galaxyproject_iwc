@@ -1,9 +1,11 @@
 # Changelog
 
-## [0.4] - 2025-10-06
+## [0.4] - 2026-12-14
 
-### Automatic update
-- `toolshed.g2.bx.psu.edu/repos/iuc/busco/busco/5.8.0+galaxy1` was updated to `toolshed.g2.bx.psu.edu/repos/iuc/busco/busco/5.8.0+galaxy2`
+### Update
+- `toolshed.g2.bx.psu.edu/repos/iuc/busco/busco/5.8.0+galaxy1` was updated to `toolshed.g2.bx.psu.edu/repos/iuc/busco/busco/6.1.0+galaxy1`
+- `toolshed.g2.bx.psu.edu/repos/genouest/helixer/helixer/0.3.3+galaxy1` was updated to `toolshed.g2.bx.psu.edu/repos/genouest/helixer/helixer/0.3.8+galaxy0`
+- `toolshed.g2.bx.psu.edu/repos/iuc/jbrowse/jbrowse/1.16.11+galaxy1` was updated to `toolshed.g2.bx.psu.edu/repos/iuc/jbrowse/jbrowse/1.16.11+galaxy2`
 
 ### Fixed
 - BUSCO steps now use the `v5` (odb10) cached database; the previous `all+2024-03-21-114020` entry is no longer available
