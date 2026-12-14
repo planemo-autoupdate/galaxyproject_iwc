@@ -623,6 +623,9 @@
         "categories": [
             "Metagenome-assembled genome (MAG) analysis",
             "Read binning",
+            "Read depth analysis",
+            "Sequence clustering",
+            "Comparative genomics",
             "Functional genomics",
             "Metagenomic sequencing",
             "Metagenomics",
@@ -640,7 +643,8 @@
             "Metagenome-assembled genome",
             "Quality control report",
             "Report",
-            "Sequence cluster (nucleic acid)"
+            "Sequence cluster (nucleic acid)",
+            "Sequence set (nucleic acid)"
         ],
         "collections": [
             "Microbiome"
@@ -919,7 +923,7 @@
         "trsID": "#workflow/github.com/iwc-workflows/chipseq-sr/main",
         "iwcID": "chipseq-sr-main",
         "readme": "# ChIP-seq Analysis: Single-End Read Processing\n\n## Inputs dataset\n\n- The workflow needs a single input which is a list of fastqsanger files.\n\n## Inputs values\n\n- Adapter sequence: this optional parameter depends on the library preparation, you can leave it empty if you want fastp to autodetect it.\n- Percentage of bad quality bases per read: fastp will discard any read which has more than this percentage of bases with a quality below 30. This depends on your read length.\n- Reference genome: this field will be adapted to the genomes available for bowtie2.\n- Effective genome size: this is used by MACS2 and may be entered manually (indications are provided for heavily used genomes).\n- Normalize profile: Whether you want to have a profile normalized as Signal to Million Reads.\n\n## Processing\n\n- The workflow will remove illumina adapters and filter out any read smaller than 15bp after adapter removal. All reads with too many low quality bases will be discarded.\n- The filtered reads are mapped with bowtie2 with default parameters.\n- The BAM is filtered to keep only MAPQ30.\n- The peaks are called with MACS2 with a fixed extension of 200bp which at the same time generates a coverage file (normalized or not).\n- The coverage is converted to bigwig.\n- A MultiQC is run to have an overview of the QC.\n\n### Warning\n\n- The filtered bam still has PCR duplicates which are removed by MACS2.\n",
-        "updated": "2026-10-12T00:00:00",
+        "updated": "2026-12-07T00:00:00",
         "categories": [
             "Peak calling",
             "Sequencing quality control",
@@ -1505,6 +1509,7 @@
             "FASTA",
             "DNA sequence",
             "Nucleic acid sequence",
+            "Sequence features",
             "Sequence set (nucleic acid)",
             "BIOM format",
             "HDF5",
@@ -1704,7 +1709,7 @@
         "trsID": "#workflow/github.com/iwc-workflows/mgnify-amplicon-pipeline-v5-quality-control-single-end/main",
         "iwcID": "mgnify-amplicon-pipeline-v5-quality-control-single-end-main",
         "readme": "# MGnify's amplicon (v5.0) quality control subworkflow for single end data\n\n## Input datasets\n\n- **Single-end reada** A collection containing single-end reads.\n\n## Input values\n\n- **Trimmomatic - SLIDING WINDOW - Average quality required** (Default = 15)\n- **Trimmomatic - LEADING** Minimum quality required to keep a base, (Default = 3)\n- **Trimmomatic - TRAILING** Minimum quality required to keep a base, (Default = 3)\n- **Trimmomatic - SLIDING WINDOW - Number of bases to average across** (Default = 4)\n- **Trimmomatic - MINLEN** Minimum length of reads to be kept, (Default = 100)\n- **Trimmomatic - Quality score encoding** The phred+64 encoding works the same as the phred+33 encoding, except you add 64 to the phred score to determine the ascii code of the quality character, (Default = Phred33)\n- **Length filtering - Minimum size** Minimum sequence length, (Default = 100)\n- **Ambiguity filtering - Maximal N percentage threshold to conserve sequences** Maximal N percentage threshold to conserve sequences, (Default = 10)\n\n## Processing\n\nThis subworkflow executes the following quality control steps:\n\n- **Trimmomatic** Filtering and trimming reads using trimmomatic\n- **Filter FASTQ** Filter reads shorter than 100 bp\n- **PRINSEQ** Ambiguity filtering",
-        "updated": "2026-11-23T00:00:00",
+        "updated": "2026-12-07T00:00:00",
         "categories": [
             "Data filtering",
             "Read pre-processing",
@@ -2598,8 +2603,8 @@
         "name": "main",
         "trsID": "#workflow/github.com/iwc-workflows/Scaffolding-HiC-VGP8/main",
         "iwcID": "scaffolding-hic-vgp8-main",
-        "readme": "# Scaffolding with HiC data\n\nThis workflow performs genome assembly scaffolding using HiC data with YAHS. It is designed to be run as part of the VGP analysis trajectories, but can be used on any assembly in GFA format with Hi-C data. To generate a GFA from a fasta assembly, you can use the gfastats tool in Galaxy.  \n\nExample of VGP trajectory : \n- VGP1: Kmer profiling \n- VGP4: Genome assembly with HiC phasing\n- VGP6: Purge duplicated haplotigs\n- VGP8: Scaffolding with HiC\n\n## Inputs\n\n1. Species Name [text] Name of the species being assembled.\n2. Assembly Name [text] Name of the assembly.\n3. Genome assembly [gfa]\n4. Haplotype being scaffolded (Will be added to scaffold names: e.g. `>scaffold_01_H1`)\n5. HiC reads paired collection [fastq]\n6. Trim Hi-C data? If `yes`, trim five bases at the beginning of each read. Use with Arima Hi-C data if the Hi-C map looks \"noisy\" and the reads haven't been trimmed before.\n7. Minimum Mapping Quality [int] (Default:20). Minimum mapping quality for Hi-C alignments. Set to 0 if you want no filtering.\n8. Database for Compleasm lineage (recommended: latest)\n9. Compleasm lineage (recommended for VGP data: vertebrata)\n10. Restriction enzyme sequence (recommended for VGP data: Arima Hi-C 2.0)\n11. Estimated genome size [txt] (Output from the contigging workflows 3,4, or 5). A simple text file containing the estimated genome size as an integer. E.g. `2288021`\n\n\n### Outputs\n\n1. Scaffolds in [fasta] and [gfa] format with the haplotype in the scaffold names.\n2. If you selected `yes` for Hi-C trimming, the trimmed collections of Hi-C reads.\n3. QC: Assembly statistics.\n4. QC: Hi-C duplications statistics on contigs and scaffolds.\n5. QC: Pairtools MultiQC stats on contigs and scaffolds.\n6. QC: Nx plot.\n7. QC: Size plot.\n8. QC: Compleasm summary and full table.\n9. QC: Pretext Maps before and after scaffolding.\n10. QC: Statistics on Hi-C alignements before and after scaffolding\n",
-        "updated": "2026-03-30T00:00:00",
+        "readme": "# Scaffolding with HiC data\n\nThis workflow performs genome assembly scaffolding using HiC data with YAHS. It is designed to be run as part of the VGP analysis trajectories, but can be used on any assembly in GFA format with Hi-C data. To generate a GFA from a fasta assembly, you can use the gfastats tool in Galaxy.  \n\nExample of VGP trajectory : \n- VGP1: Kmer profiling \n- VGP4: Genome assembly with HiC phasing\n- VGP6: Purge duplicated haplotigs\n- VGP8: Scaffolding with HiC\n\n## Inputs\n\n1. Species Name [text] Name of the species being assembled.\n2. Assembly Name [text] Name of the assembly.\n3. Genome assembly [gfa]\n4. Haplotype being scaffolded (Will be added to scaffold names: e.g. `>scaffold_01_H1`)\n5. Use BWA-MEM instead of BWA-MEM2? [boolean] (Default: `no`). If `yes`, Hi-C reads are aligned with BWA-MEM rather than BWA-MEM2. Use this if BWA-MEM2 fails or is unavailable.\n6. HiC reads paired collection [fastq]\n7. Trim Hi-C data? If `yes`, trim five bases at the beginning of each read. Use with Arima Hi-C data if the Hi-C map looks \"noisy\" and the reads haven't been trimmed before.\n8. Minimum Mapping Quality [int] (Default: 10). Minimum mapping quality for Hi-C alignments. Set to 0 if you want no filtering.\n9. Database for Compleasm lineage (recommended: latest)\n10. Compleasm lineage (recommended for VGP data: vertebrata)\n11. Restriction enzyme sequence (recommended for VGP data: Arima Hi-C 2.0)\n12. Estimated genome size [txt] (Output from the contigging workflows 3,4, or 5). A simple text file containing the estimated genome size as an integer. E.g. `2288021`\n\n\n### Outputs\n\n1. Scaffolds in [fasta] and [gfa] format with the haplotype in the scaffold names.\n2. If you selected `yes` for Hi-C trimming, the trimmed collections of Hi-C reads.\n3. QC: Assembly statistics.\n4. QC: Hi-C duplications statistics on contigs and scaffolds.\n5. QC: Pairtools MultiQC stats on scaffolds.\n6. QC: Nx plot.\n7. QC: Size plot.\n8. QC: Compleasm summary and full table.\n9. QC: Pretext Maps before and after scaffolding.\n10. QC: Statistics on Hi-C alignments before and after scaffolding\n",
+        "updated": "2026-10-18T00:00:00",
         "categories": [
             "Chromatin conformation analysis",
             "Genome assembly",
@@ -2607,6 +2612,7 @@
             "Scaffolding",
             "Sequence alignment",
             "Sequence assembly validation",
+            "Chromosome conformation capture",
             "Comparative genomics",
             "Hi-C",
             "Sequence assembly",
@@ -2617,10 +2623,12 @@
             "FASTQ",
             "FASTQ-sanger",
             "GFA 1",
+            "Genome assembly graph",
             "Sequence assembly",
             "Taxonomy",
             "AGP",
             "FASTA",
+            "FASTQ",
             "GFA 1",
             "PNG",
             "Chromatin contact matrix",
@@ -2847,7 +2855,7 @@
         "trsID": "#workflow/github.com/iwc-workflows/cgmlst-bacterial-genome/main",
         "iwcID": "cgmlst-bacterial-genome-main",
         "readme": "# core genome Multilocus Sequence Typing (cgMLST) of Bacterial Genome workflow\n\nThis workflow performs core genome multilocus sequence typing (cgMLST) on contigs corresponding to one bacterial genome to characterize bacterial strains using curated reference schemes by:\n\n1. Assignment of a cgMLST allele profile on contigs using **CoreProfiler** and curated reference schemes (from pubMLST,  BIGSdb, Enterobase, or cgMLST.org) \n2. Extraction and aggregation of outputs into a single JSON file using **ToolDistillator**\n\n## Inputs\n\n1. Contigs of one assembled bacterial genome in FASTA format.\n\n## Outputs\n\n1. core genome MLST (cgMLST) results as:\n   - Tabular allele profile for each locus\n   - FASTA file of newly detected alleles\n   - JSON file with information on temporary alleles\n2. Aggregated outputs as a JSON file with information about the outputs of **CoreProfiler**\n",
-        "updated": "2026-10-05T00:00:00",
+        "updated": "2026-11-26T00:00:00",
         "categories": [
             "Genome analysis",
             "Genotyping",
@@ -2864,6 +2872,7 @@
             "DNA sequence",
             "Sequence set (nucleic acid)",
             "Nucleic acid sequence",
+            "Report",
             "Sequence set (nucleic acid)"
         ],
         "collections": [
@@ -4126,7 +4135,7 @@
         "trsID": "#workflow/github.com/iwc-workflows/goseq/main",
         "iwcID": "goseq-main",
         "readme": "# Gene Ontology and KEGG Pathway Enrichment Analysis\n\n## Inputs dataset\n\nThe workflow need the following inputs:\n- **The DEG file:**\n    - A tabular file with first column the gene symbol and second column a boolean value whether the gene is a differentially expressed gene or not. \n- **The gene length file:**\n    - A tabular file with first column the gene symbol and second column the gene length of the genes.\n    - You can create this file with **[Gene length and GC content](https://usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Flength_and_gc_content%2Flength_and_gc_content%2F0.1.2&version=latest)** tool. You will need a GTF file as input.\n    - If you are using **[featureCounts](https://usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Ffeaturecounts%2Ffeaturecounts%2F2.0.6%2Bgalaxy0&version=latest)** you can set `Create gene-length file` to yes and get gene length as separate output.\n- **The KEGG file:**\n    - A tabular file with first column the Pathway ID and second column the Pathway name like: \n        -   ```\n            ID  Name\n            01100   Metabolic pathways - mmus\n            01200   Carbon metabolism - mmus \n            ```\n    - You can get this information from the KEGG database. For example:\n        - mouse: https://rest.kegg.jp/list/pathway/mmu\n        - human: https://rest.kegg.jp/list/pathway/hsa\n- **Genome:** Select one of the available genomes\n- **Gene ID format:** Select the format of your input genes (Ensembl, Entrez, or Symbol)\n## Processing\n\n- The workflow will do a simple enrichment analysis with taking into account the gene length\n- The output will be 3 files `GO table`, `Top ontology plot` and `DE genes in each category` for Cellular Component, Biological Processes, and Molecular Function ontologies and `KEGG table` and `DE genes in each KEGG Pathways`\n\n## Contribution\n\n@nilchia wrote the workflow and the tests.",
-        "updated": "2024-11-03T00:00:00",
+        "updated": "2026-10-30T00:00:00",
         "categories": [
             "Enrichment analysis",
             "Gene functional annotation",

@@ -444,17 +444,17 @@
     {
         "iwcID": "chipseq-sr-main",
         "trsID": "#workflow/github.com/iwc-workflows/chipseq-sr/main",
-        "uuid": "26888c9e-db86-4aea-8b96-cdcb484b2555",
+        "uuid": "93bd40e0-e3d3-49ce-861b-c56755eecdf6",
         "name": "ChIP-seq Analysis: Single-End Read Processing",
         "annotation": "Complete ChIP-seq analysis for single-end sequencing data. Processes raw FASTQ files through adapter removal (fastp), alignment to reference genome (Bowtie2), and quality filtering (MAPQ greater than 30). Peak calling with MACS2 uses a fixed extension of 200bp to identify protein-DNA binding sites. Generates alignment files, coverage, peak calls, and quality metrics for downstream analysis.",
         "tags": [
             "ChIP"
         ],
-        "release": "1.4",
+        "release": "1.5",
         "collections": [
             "Epigenetics"
         ],
-        "updated": "2026-10-12T00:00:00"
+        "updated": "2026-12-07T00:00:00"
     },
     {
         "iwcID": "atacseq-main",
@@ -832,7 +832,7 @@
     {
         "iwcID": "mgnify-amplicon-pipeline-v5-quality-control-single-end-main",
         "trsID": "#workflow/github.com/iwc-workflows/mgnify-amplicon-pipeline-v5-quality-control-single-end/main",
-        "uuid": "044fea2c-ced9-4760-beb6-b4c245768eb8",
+        "uuid": "3f1fa4f6-ff21-4ab7-9614-183803780177",
         "name": "MGnify's amplicon pipeline v5.0 - Quality control SE",
         "annotation": "Quality control subworkflow for single-end reads.",
         "tags": [
@@ -841,11 +841,11 @@
             "metagenomics",
             "name:microgalaxy"
         ],
-        "release": "0.13",
+        "release": "0.14",
         "collections": [
             "Microbiome"
         ],
-        "updated": "2026-11-23T00:00:00"
+        "updated": "2026-12-07T00:00:00"
     },
     {
         "iwcID": "qiime2-iii-vi-downsteam-qiime2-iii-v-phylogeny-rarefaction-taxonomic-analysis",
@@ -1260,17 +1260,17 @@
     {
         "iwcID": "scaffolding-hic-vgp8-main",
         "trsID": "#workflow/github.com/iwc-workflows/Scaffolding-HiC-VGP8/main",
-        "uuid": "60a71941-e828-4f35-83ae-f46c7732becb",
+        "uuid": "7f26c217-ad15-4494-bafd-9aa920908e66",
         "name": "Scaffolding with Hi-C data VGP8",
         "annotation": "This workflow performs the scaffolding of a genome assembly using HiC data with YAHS. Can be used on any assembly with Hi-C data, and the assembly in the gfa format.",
         "tags": [
             "VGP_curated"
         ],
-        "release": "3.5",
+        "release": "4.0",
         "collections": [
             "Vertebrate Genome Project"
         ],
-        "updated": "2026-03-30T00:00:00"
+        "updated": "2026-10-18T00:00:00"
     },
     {
         "iwcID": "plot-nx-size-main",
@@ -1400,11 +1400,11 @@
             "genotyping",
             "core-genome-multi-locus-sequencetyping"
         ],
-        "release": "1.3",
+        "release": "1.4",
         "collections": [
             "Bacterial Genomics"
         ],
-        "updated": "2026-10-05T00:00:00"
+        "updated": "2026-11-26T00:00:00"
     },
     {
         "iwcID": "generic-non-segmented-viral-variant-calling-main",
@@ -1976,15 +1976,15 @@
     {
         "iwcID": "goseq-main",
         "trsID": "#workflow/github.com/iwc-workflows/goseq/main",
-        "uuid": "84a63bc6-a96a-4263-a1e5-bc140f412e42",
+        "uuid": "c052d030-8a92-4838-84af-a4aca858b5f7",
         "name": "Gene Ontology and KEGG Pathway Enrichment Analysis",
         "annotation": "Performs functional enrichment analysis of gene sets using GOseq, identifying over-represented Gene Ontology terms and KEGG pathways. This workflow accounts for gene length bias in RNA-seq data when calculating enrichment statistics. Input requires differentially expressed genes and gene lengths. Generates comprehensive tables and visualizations of enriched GO terms across all three ontologies (Biological Process, Molecular Function, Cellular Component) as well as KEGG pathway enrichment results.",
         "tags": [],
-        "release": "0.1",
+        "release": "0.2",
         "collections": [
             "Transcriptomics"
         ],
-        "updated": "2024-11-03T00:00:00"
+        "updated": "2026-10-30T00:00:00"
     },
     {
         "iwcID": "brew3r-main",
