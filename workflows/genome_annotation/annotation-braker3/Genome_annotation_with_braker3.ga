@@ -4,22 +4,20 @@
     "comments": [
         {
             "child_steps": [
-                10,
-                11,
-                12
+                8
             ],
-            "color": "turquoise",
+            "color": "red",
             "data": {
-                "title": "Evaluation - Predicted proteins from annotation"
+                "title": "Annotation with Braker3"
             },
-            "id": 4,
+            "id": 2,
             "position": [
-                1020,
-                220
+                310,
+                820
             ],
             "size": [
-                620,
-                634
+                240,
+                448
             ],
             "type": "frame"
         },
@@ -45,56 +43,61 @@
             "type": "frame"
         },
         {
+            "child_steps": [
+                7
+            ],
             "color": "green",
             "data": {
                 "title": "Genome quality evaluation"
             },
             "id": 1,
             "position": [
-                540,
-                240
-            ],
-            "size": [
-                250,
-                520
-            ],
-            "type": "frame"
-        },
-        {
-            "child_steps": [
-                8
-            ],
-            "color": "red",
-            "data": {
-                "title": "Annotation with Braker3"
-            },
-            "id": 2,
-            "position": [
-                310,
-                820
+                580,
+                150
             ],
             "size": [
                 240,
-                400
+                610.8
             ],
             "type": "frame"
         },
         {
             "child_steps": [
-                9
+                9,
+                11,
+                12
+            ],
+            "color": "turquoise",
+            "data": {
+                "title": "Evaluation - Predicted proteins from annotation"
+            },
+            "id": 3,
+            "position": [
+                1030,
+                220
+            ],
+            "size": [
+                610,
+                672
+            ],
+            "type": "frame"
+        },
+        {
+            "child_steps": [
+                10
             ],
             "color": "pink",
             "data": {
                 "title": "Visualization"
             },
-            "id": 3,
+            "id": 4,
             "position": [
-                660,
-                790
+                760,
+                870
             ],
             "size": [
-                250,
-                280
+                240,
+                326.4
             ],
             "type": "frame"
         }
@@ -115,10 +118,37 @@
     },
     "steps": {
         "0": {
-            "annotation": "BUSCO database",
+            "annotation": "By selecting yes, BUSCO analyses will be performed on the genome and predicted protein sequences.",
             "content_id": null,
             "errors": null,
             "id": 0,
+            "input_connections": {},
+            "inputs": [
+                {
+                    "description": "By selecting yes, BUSCO analyses will be performed on the genome and predicted protein sequences.",
+                    "name": "Include BUSCO"
+                }
+            ],
+            "label": "Include BUSCO",
+            "name": "Input parameter",
+            "outputs": [],
+            "position": {
+                "left": 240,
+                "top": 110
+            },
+            "tool_id": null,
+            "tool_state": "{\"default\": true, \"validators\": [], \"parameter_type\": \"boolean\", \"optional\": false}",
+            "tool_version": null,
+            "type": "parameter_input",
+            "uuid": "682fdd7f-2dc6-4ce2-b7ed-ce3a272f7900",
+            "when": null,
+            "workflow_outputs": []
+        },
+        "1": {
+            "annotation": "BUSCO database",
+            "content_id": null,
+            "errors": null,
+            "id": 1,
             "input_connections": {},
             "inputs": [
                 {
@@ -138,33 +168,6 @@
             "tool_version": null,
             "type": "parameter_input",
             "uuid": "ebc90fee-2e1b-4689-8678-85d9cd0ba078",
-            "when": null,
-            "workflow_outputs": []
-        },
-        "1": {
-            "annotation": "By selecting yes, BUSCO analyses will be performed on the genome and predicted protein sequences.",
-            "content_id": null,
-            "errors": null,
-            "id": 1,
-            "input_connections": {},
-            "inputs": [
-                {
-                    "description": "By selecting yes, BUSCO analyses will be performed on the genome and predicted protein sequences.",
-                    "name": "Include BUSCO"
-                }
-            ],
-            "label": "Include BUSCO",
-            "name": "Input parameter",
-            "outputs": [],
-            "position": {
-                "left": 270,
-                "top": 100
-            },
-            "tool_id": null,
-            "tool_state": "{\"default\": true, \"validators\": [], \"parameter_type\": \"boolean\", \"optional\": false}",
-            "tool_version": null,
-            "type": "parameter_input",
-            "uuid": "682fdd7f-2dc6-4ce2-b7ed-ce3a272f7900",
             "when": null,
             "workflow_outputs": []
         },
@@ -305,12 +308,12 @@
         },
         "7": {
             "annotation": "Completeness assessment of the genome using the Busco tool",
-            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/busco/busco/6.1.0+galaxy0",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/busco/busco/6.1.0+galaxy1",
             "errors": null,
             "id": 7,
             "input_connections": {
                 "cached_db": {
-                    "id": 0,
+                    "id": 1,
                     "output_name": "output"
                 },
                 "input": {
@@ -322,7 +325,7 @@
                     "output_name": "output"
                 },
                 "when": {
-                    "id": 1,
+                    "id": 0,
                     "output_name": "output"
                 }
             },
@@ -357,29 +360,24 @@
                 }
             ],
             "position": {
-                "left": 560,
-                "top": 280.00647162927856
+                "left": 600,
+                "top": 190
             },
             "post_job_actions": {},
-            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/busco/busco/6.1.0+galaxy0",
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/busco/busco/6.1.0+galaxy1",
             "tool_shed_repository": {
-                "changeset_revision": "cc217867028e",
+                "changeset_revision": "4443b4dda2e9",
                 "name": "busco",
                 "owner": "iuc",
                 "tool_shed": "toolshed.g2.bx.psu.edu"
             },
             "tool_state": "{\"adv\": {\"evalue\": \"0.001\", \"limit\": \"3\", \"contig_break\": \"10\"}, \"busco_mode\": {\"mode\": \"geno\", \"__current_case__\": 0, \"use_augustus\": {\"use_augustus_selector\": \"miniprot\", \"__current_case__\": 1}}, \"cached_db\": {\"__class__\": \"ConnectedValue\"}, \"input\": {\"__class__\": \"ConnectedValue\"}, \"lineage\": {\"lineage_mode\": \"select_lineage\", \"__current_case__\": 1, \"lineage_dataset\": {\"__class__\": \"ConnectedValue\"}}, \"outputs\": [\"short_summary\", \"image\", \"gff\", \"missing\"], \"plot_percentages\": false, \"test\": null, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
             "tool_uuid": null,
-            "tool_version": "6.1.0+galaxy0",
+            "tool_version": "6.1.0+galaxy1",
             "type": "tool",
             "uuid": "b3def683-4967-454a-96c5-e95d609cb83c",
             "when": "$(inputs.when)",
             "workflow_outputs": [
-                {
-                    "label": "BUSCO Summary Image (Genome)",
-                    "output_name": "summary_image",
-                    "uuid": "c2f275c1-dc94-4914-a3b2-4683f5f742a3"
-                },
                 {
                     "label": "BUSCO GFF (Genome)",
                     "output_name": "busco_gff",
@@ -399,6 +397,11 @@
                     "label": "BUSCO Summary (Genome)",
                     "output_name": "busco_sum",
                     "uuid": "8d39ad7f-b6c7-4b29-b225-c0c9e842f528"
+                },
+                {
+                    "label": "BUSCO Summary Image (Genome)",
+                    "output_name": "summary_image",
+                    "uuid": "c2f275c1-dc94-4914-a3b2-4683f5f742a3"
                 }
             ]
         },
@@ -482,65 +485,10 @@
             ]
         },
         "9": {
-            "annotation": "JBrowse",
-            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/jbrowse/jbrowse/1.16.11+galaxy1",
-            "errors": null,
-            "id": 9,
-            "input_connections": {
-                "reference_genome|genome": {
-                    "id": 3,
-                    "output_name": "output"
-                },
-                "track_groups_0|data_tracks_0|data_format|annotation": {
-                    "id": 8,
-                    "output_name": "output_gff"
-                }
-            },
-            "inputs": [
-                {
-                    "description": "runtime parameter for tool JBrowse",
-                    "name": "reference_genome"
-                }
-            ],
-            "label": "JBrowse instance with the BRAKER3 annotation track",
-            "name": "JBrowse",
-            "outputs": [
-                {
-                    "name": "output",
-                    "type": "html"
-                }
-            ],
-            "position": {
-                "left": 680,
-                "top": 830
-            },
-            "post_job_actions": {},
-            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/jbrowse/jbrowse/1.16.11+galaxy1",
-            "tool_shed_repository": {
-                "changeset_revision": "1483285bdb7a",
-                "name": "jbrowse",
-                "owner": "iuc",
-                "tool_shed": "toolshed.g2.bx.psu.edu"
-            },
-            "tool_state": "{\"action\": {\"action_select\": \"create\", \"__current_case__\": 0}, \"gencode\": \"1\", \"jbgen\": {\"defaultLocation\": \"\", \"trackPadding\": \"20\", \"shareLink\": true, \"aboutDescription\": \"\", \"show_tracklist\": true, \"show_nav\": true, \"show_overview\": true, \"show_menu\": true, \"hideGenomeOptions\": false}, \"plugins\": {\"BlastView\": true, \"ComboTrackSelector\": false, \"GCContent\": false}, \"reference_genome\": {\"genome_type_select\": \"history\", \"__current_case__\": 1, \"genome\": {\"__class__\": \"ConnectedValue\"}}, \"standalone\": \"minimal\", \"track_groups\": [{\"__index__\": 0, \"category\": \"Braker3 Annotation\", \"data_tracks\": [{\"__index__\": 0, \"data_format\": {\"data_format_select\": \"gene_calls\", \"__current_case__\": 2, \"annotation\": {\"__class__\": \"ConnectedValue\"}, \"match_part\": {\"match_part_select\": false, \"__current_case__\": 1}, \"index\": false, \"track_config\": {\"track_class\": \"NeatHTMLFeatures/View/Track/NeatFeatures\", \"__current_case__\": 3, \"html_options\": {\"topLevelFeatures\": null}}, \"jbstyle\": {\"style_classname\": \"feature\", \"style_label\": \"product,name,id\", \"style_description\": \"note,description\", \"style_height\": \"10px\", \"max_height\": \"600\"}, \"jbcolor_scale\": {\"color_score\": {\"color_score_select\": \"none\", \"__current_case__\": 0, \"color\": {\"color_select\": \"automatic\", \"__current_case__\": 0}}}, \"jb_custom_config\": {\"option\": []}, \"jbmenu\": {\"track_menu\": []}, \"track_visibility\": \"default_on\", \"override_apollo_plugins\": \"False\", \"override_apollo_drag\": \"False\"}}]}], \"uglyTestingHack\": \"\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
-            "tool_uuid": null,
-            "tool_version": "1.16.11+galaxy1",
-            "type": "tool",
-            "uuid": "ddb9f594-c5b4-4460-b52e-4ea8fb9777cb",
-            "when": null,
-            "workflow_outputs": [
-                {
-                    "label": "JBrowse Genome Browser",
-                    "output_name": "output",
-                    "uuid": "c25c5443-10b5-478f-a04b-26c98383090a"
-                }
-            ]
-        },
-        "10": {
             "annotation": "Converts GFF files to other formats, such as FASTA",
             "content_id": "toolshed.g2.bx.psu.edu/repos/devteam/gffread/gffread/2.2.1.4+galaxy0",
             "errors": null,
-            "id": 10,
+            "id": 9,
             "input_connections": {
                 "input": {
                     "id": 8,
@@ -570,13 +518,13 @@
                 }
             ],
             "position": {
-                "left": 1040,
-                "top": 450
+                "left": 1050,
+                "top": 310
             },
             "post_job_actions": {},
             "tool_id": "toolshed.g2.bx.psu.edu/repos/devteam/gffread/gffread/2.2.1.4+galaxy0",
             "tool_shed_repository": {
-                "changeset_revision": "3e436657dcd0",
+                "changeset_revision": "88fecd593368",
                 "name": "gffread",
                 "owner": "devteam",
                 "tool_shed": "toolshed.g2.bx.psu.edu"
@@ -595,6 +543,61 @@
                 }
             ]
         },
+        "10": {
+            "annotation": "JBrowse",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/jbrowse/jbrowse/1.16.11+galaxy1",
+            "errors": null,
+            "id": 10,
+            "input_connections": {
+                "reference_genome|genome": {
+                    "id": 3,
+                    "output_name": "output"
+                },
+                "track_groups_0|data_tracks_0|data_format|annotation": {
+                    "id": 8,
+                    "output_name": "output_gff"
+                }
+            },
+            "inputs": [
+                {
+                    "description": "runtime parameter for tool JBrowse",
+                    "name": "reference_genome"
+                }
+            ],
+            "label": "JBrowse instance with the BRAKER3 annotation track",
+            "name": "JBrowse",
+            "outputs": [
+                {
+                    "name": "output",
+                    "type": "html"
+                }
+            ],
+            "position": {
+                "left": 780,
+                "top": 910
+            },
+            "post_job_actions": {},
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/jbrowse/jbrowse/1.16.11+galaxy1",
+            "tool_shed_repository": {
+                "changeset_revision": "1483285bdb7a",
+                "name": "jbrowse",
+                "owner": "iuc",
+                "tool_shed": "toolshed.g2.bx.psu.edu"
+            },
+            "tool_state": "{\"action\": {\"action_select\": \"create\", \"__current_case__\": 0}, \"gencode\": \"1\", \"jbgen\": {\"defaultLocation\": \"\", \"trackPadding\": \"20\", \"shareLink\": true, \"aboutDescription\": \"\", \"show_tracklist\": true, \"show_nav\": true, \"show_overview\": true, \"show_menu\": true, \"hideGenomeOptions\": false}, \"plugins\": {\"BlastView\": true, \"ComboTrackSelector\": false, \"GCContent\": false}, \"reference_genome\": {\"genome_type_select\": \"history\", \"__current_case__\": 1, \"genome\": {\"__class__\": \"ConnectedValue\"}}, \"standalone\": \"minimal\", \"track_groups\": [{\"__index__\": 0, \"category\": \"Braker3 Annotation\", \"data_tracks\": [{\"__index__\": 0, \"data_format\": {\"data_format_select\": \"gene_calls\", \"__current_case__\": 2, \"annotation\": {\"__class__\": \"ConnectedValue\"}, \"match_part\": {\"match_part_select\": false, \"__current_case__\": 1}, \"index\": false, \"track_config\": {\"track_class\": \"NeatHTMLFeatures/View/Track/NeatFeatures\", \"__current_case__\": 3, \"html_options\": {\"topLevelFeatures\": null}}, \"jbstyle\": {\"style_classname\": \"feature\", \"style_label\": \"product,name,id\", \"style_description\": \"note,description\", \"style_height\": \"10px\", \"max_height\": \"600\"}, \"jbcolor_scale\": {\"color_score\": {\"color_score_select\": \"none\", \"__current_case__\": 0, \"color\": {\"color_select\": \"automatic\", \"__current_case__\": 0}}}, \"jb_custom_config\": {\"option\": []}, \"jbmenu\": {\"track_menu\": []}, \"track_visibility\": \"default_on\", \"override_apollo_plugins\": \"False\", \"override_apollo_drag\": \"False\"}}]}], \"uglyTestingHack\": \"\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
+            "tool_version": "1.16.11+galaxy1",
+            "type": "tool",
+            "uuid": "ddb9f594-c5b4-4460-b52e-4ea8fb9777cb",
+            "when": null,
+            "workflow_outputs": [
+                {
+                    "label": "JBrowse Genome Browser",
+                    "output_name": "output",
+                    "uuid": "c25c5443-10b5-478f-a04b-26c98383090a"
+                }
+            ]
+        },
         "11": {
             "annotation": "OMArk",
             "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/omark/omark/0.3.1+galaxy1",
@@ -602,7 +605,7 @@
             "id": 11,
             "input_connections": {
                 "input": {
-                    "id": 10,
+                    "id": 9,
                     "output_name": "output_pep"
                 }
             },
@@ -625,8 +628,8 @@
                 }
             ],
             "position": {
-                "left": 1210,
-                "top": 690
+                "left": 1190,
+                "top": 600
             },
             "post_job_actions": {},
             "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/omark/omark/0.3.1+galaxy1",
@@ -657,16 +660,16 @@
         },
         "12": {
             "annotation": "Completeness assessment of the genome using the Busco tool",
-            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/busco/busco/6.1.0+galaxy0",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/busco/busco/6.1.0+galaxy1",
             "errors": null,
             "id": 12,
             "input_connections": {
                 "cached_db": {
-                    "id": 0,
+                    "id": 1,
                     "output_name": "output"
                 },
                 "input": {
-                    "id": 10,
+                    "id": 9,
                     "output_name": "output_pep"
                 },
                 "lineage|lineage_dataset": {
@@ -674,7 +677,7 @@
                     "output_name": "output"
                 },
                 "when": {
-                    "id": 1,
+                    "id": 0,
                     "output_name": "output"
                 }
             },
@@ -713,25 +716,20 @@
                 "top": 260
             },
             "post_job_actions": {},
-            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/busco/busco/6.1.0+galaxy0",
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/busco/busco/6.1.0+galaxy1",
             "tool_shed_repository": {
-                "changeset_revision": "cc217867028e",
+                "changeset_revision": "4443b4dda2e9",
                 "name": "busco",
                 "owner": "iuc",
                 "tool_shed": "toolshed.g2.bx.psu.edu"
             },
             "tool_state": "{\"adv\": {\"evalue\": \"0.001\", \"limit\": \"3\", \"contig_break\": \"10\"}, \"busco_mode\": {\"mode\": \"prot\", \"__current_case__\": 2}, \"cached_db\": {\"__class__\": \"ConnectedValue\"}, \"input\": {\"__class__\": \"ConnectedValue\"}, \"lineage\": {\"lineage_mode\": \"select_lineage\", \"__current_case__\": 1, \"lineage_dataset\": {\"__class__\": \"ConnectedValue\"}}, \"outputs\": [\"short_summary\", \"image\", \"gff\", \"missing\"], \"plot_percentages\": false, \"test\": null, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
             "tool_uuid": null,
-            "tool_version": "6.1.0+galaxy0",
+            "tool_version": "6.1.0+galaxy1",
             "type": "tool",
             "uuid": "0cf163fb-6f82-468d-8ad0-442a688d0d05",
             "when": "$(inputs.when)",
             "workflow_outputs": [
-                {
-                    "label": "BUSCO Missing Genes (Predicted Proteins)",
-                    "output_name": "busco_missing",
-                    "uuid": "54997a8e-0555-42d7-938c-fd8a3fd0caf0"
-                },
                 {
                     "label": "BUSCO Summary Image (Predicted Proteins)",
                     "output_name": "summary_image",
@@ -751,6 +749,11 @@
                     "label": "BUSCO Table (Predicted Proteins)",
                     "output_name": "busco_table",
                     "uuid": "aa85c4a1-7d89-48f1-900a-77508af8d600"
+                },
+                {
+                    "label": "BUSCO Missing Genes (Predicted Proteins)",
+                    "output_name": "busco_missing",
+                    "uuid": "54997a8e-0555-42d7-938c-fd8a3fd0caf0"
                 }
             ]
         }
@@ -761,7 +764,7 @@
         "jbrowse",
         "braker3"
     ],
-    "uuid": "750be606-7579-47a3-a77c-499cdc63d04c",
+    "uuid": "007802bc-aa69-4acd-9910-19da6544174c",
     "version": 1,
     "release": "0.2"
 }
